@@ -10,13 +10,14 @@ Features:
 * Supports OTA update (from Arduino IDE)
 * Includes WiFiManager for easy configuration and WiFi configuration.
 * Communicates via MQTT.
-* Senses long and short touches, used for single and group actions.
+* Reads temperatur and humidity from an attached sensor.
+* Remote maneuvering of relay.
+* Simple regulator controlling the relay from temp/humidity.
 
 Runs on this harware:
-http://sonoff.itead.cc/en/products/residential/sonoff-touch
+http://sonoff.itead.cc/en/products/residential/sonoff-th10
 
-Based on this work:
-https://github.com/davidmpye/Sonoff-Touch-MQTT
+
 
 ## Flashing
 
@@ -32,7 +33,7 @@ Configuration of the firmware is done by a WiFiManager. The device acts as an ac
 
 There are two ways to set the device in configuration mode:
 * When the device is initially flashed
-* If the touch sensor of the device has been touched for more than 15 seconds and the released
+* ...
 
 These are the parameters that can be configured:
 
@@ -47,33 +48,39 @@ These are the parameters that can be configured:
 
 ## Operation
 
-When the touch sensor is touched the internal relay is toggled and some MQTT messages are sent, one for the touch event and one for the status change of the relay.  
-With MQTT messages it is also possible to set or change the status of the relay.  
-And by using logic in for example node-red, magical things can be accomplished such as maneuvering groups of lights and many switches work together for example in a corridor with a switch in each end.
+tbd
 
 ## MQTT
-The firmware handles two "objects" in the sonoff device; relay and switch.  
+The firmware handles three "objects" in the sonoff device; relay, temp sensor and humidity sensor.  
 The relay is obviously the internal relay turning on lights or whatever.
-The switch is the touch interface.
+The sensors report values on demand or at a specified cycle, vam also be used to maneuver the relay.
 
 ### Subscribed topics
+
 #### action/{unitid}/relay
 Enables MQTT messages to turn on, turn off, toggle or query status of the relay.
 Acceptable payloads are: 0, off, 1, on, X, toggle, S, and status.
 
-### Published topics
-#### event/{unitid}/switch
-A message is sent when the sonoff device is touched between 0.1 and 1 second.
-0 if the relay was ON.
-1 if the relay was OFF.
+#### action/{groupid}/relay
+Enables MQTT messages to turn on, turn off, toggle or query status of all relays with the same groupid.
+Acceptable payloads are: 0, off, 1, on, X, toggle, S, and status.
 
-#### event/{groupid}/switch
-A message is sent when the sonoff device is touched longer than 1 second.
-0 if the relay was ON.
-1 if the relay was OFF.
-A status message (below) is also sent if the relay changed state.
+
+### Published topics
+
+#### event/{unitid}/temp
+tbd
+
+#### event/{unitid}/humid
+tbd
 
 #### status/{unitid}/relay
 A message that is sent whenever the relay changes state.
 0 when the relay turns off.
 1 when the relay turns on.
+
+#### status/{unitid}/temp
+tbd
+
+#### status/{unitid}/humid
+tbd
