@@ -15,7 +15,7 @@ Features:
 * Simple regulator controlling the relay from temp/humidity.
 
 Runs on this harware:
-http://sonoff.itead.cc/en/products/residential/sonoff-th10
+https://www.itead.cc/wiki/Sonoff_TH_10/16
 
 
 
