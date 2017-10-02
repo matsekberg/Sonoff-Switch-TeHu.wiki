@@ -33,7 +33,7 @@ Configuration of the firmware is done by a WiFiManager. The device acts as an ac
 
 There are two ways to set the device in configuration mode:
 * When the device is initially flashed
-* ...
+* If the button on the device has been touched for more than 5 seconds three times in a row.
 
 These are the parameters that can be configured:
 
@@ -58,29 +58,32 @@ The sensors report values on demand or at a specified cycle, vam also be used to
 ### Subscribed topics
 
 #### action/{unitid}/relay
-Enables MQTT messages to turn on, turn off, toggle or query status of the relay.
+Enables MQTT messages to turn on, turn off, toggle or query status of the relay.  
 Acceptable payloads are: 0, off, 1, on, X, toggle, S, and status.
 
 #### action/{groupid}/relay
-Enables MQTT messages to turn on, turn off, toggle or query status of all relays with the same groupid.
+Enables MQTT messages to turn on, turn off, toggle or query status of all relays with the same groupid.  
 Acceptable payloads are: 0, off, 1, on, X, toggle, S, and status.
-
 
 ### Published topics
 
-#### event/{unitid}/temp
-tbd
+#### sensor/{unitid}/temp
+Publishes the temperature of a connected AM2301 (DHT21) sensor with two decimals.  
 
-#### event/{unitid}/humid
-tbd
+#### sensor/{unitid}/humid
+Publishes the humidity of a connected AM2301 (DHT21) sensor with two decimals.
+
+#### event/{unitid}/switch
+A message is sent when the button on the device is pressed between 0.1 and 1 second. 
+0 if the relay was ON.  
+1 if the relay was OFF.  
+
+#### event/{groupid}/switch
+A message is sent when the button on the device is pressed longer than 1 second.   
+0 if the relay was ON.  
+1 if the relay was OFF. 
 
 #### status/{unitid}/relay
-A message that is sent whenever the relay changes state.
-0 when the relay turns off.
-1 when the relay turns on.
-
-#### status/{unitid}/temp
-tbd
-
-#### status/{unitid}/humid
-tbd
+A message that is sent whenever the relay changes state.  
+0 when the relay turns off.  
+1 when the relay turns on.  
