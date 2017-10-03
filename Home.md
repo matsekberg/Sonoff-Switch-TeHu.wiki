@@ -29,7 +29,7 @@ If flashing OTA, select the port corresponding to the device you want to flash. 
 If there are errors during the upload, try to enter a wrong password, then the correct one.
 
 ## Configuration
-Configuration of the firmware is done by a WiFiManager. The device acts as an accesspoint named "Sonoff-Touch-WallSw". Connect to it with a smartphone using password "wificonfig" will start a captive web portal where the configuration can be set.
+Configuration of the firmware is done by a WiFiManager. The device acts as an accesspoint named "Sonoff-Switch-TeHu". Connect to it with a smartphone using password "wificonfig" will start a captive web portal where the configuration can be set.
 
 There are two ways to set the device in configuration mode:
 * When the device is initially flashed
