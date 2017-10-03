@@ -57,6 +57,9 @@ The sensors report values on demand or at a specified cycle, vam also be used to
 
 ### Subscribed topics
 
+#### ping/nodes
+When  a message is received on this topic a pong-message will be on the pong topic, see published topics below.
+
 #### action/{unitid}/relay
 Enables MQTT messages to turn on, turn off, toggle or query status of the relay.  
 Acceptable payloads are: 0, off, 1, on, X, toggle, S, and status.
@@ -66,6 +69,13 @@ Enables MQTT messages to turn on, turn off, toggle or query status of all relays
 Acceptable payloads are: 0, off, 1, on, X, toggle, S, and status.
 
 ### Published topics
+
+#### pong/{unitid}/status
+When the device connects to the MQTT broker a message "connected" will be published on this topic.
+
+#### pong/{unitid}/meta
+A message containing metadata of the device is published on this topic when a ping-topic message has been received.  
+Currently:     {"cfg_version":"004TEHU","mqtt_server":"10.0.1.50","mqtt_port":"1883","unit_id":"thsw1","group_id":"thswgrp1","local_ip":"10.0.1.29","rssi":-59,"chip_id":"3ba253","uptime":15}
 
 #### sensor/{unitid}/temp
 Publishes the temperature of a connected AM2301 (DHT21) sensor with two decimals.  
