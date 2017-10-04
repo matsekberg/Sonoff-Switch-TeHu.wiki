@@ -1,3 +1,5 @@
+# Welcome to the Sonoff Touch TeHu wiki!
+
 Firmware to use a Sonoff TH10/16 device as a remote relay and temp/humidity sensor with MQTT and WiFi capabilities.
 
 !!! WORK IN PROGRESS !!!
